@@ -207,6 +207,15 @@
                         </ul>
                     </li>
                     <li>
+                        <a href="javascript:void(0);" class="iq-waves-effect"><i
+                                class="fas fa-briefcase"></i><span>Careers</span><i
+                                class="ri-arrow-right-s-line iq-arrow-right"></i></a>
+                        <ul class="iq-submenu">
+                            <li><a href="{{ route('dashboard.admin.careers.create') }}">Add Career</a></li>
+                            <li><a href="{{ route('dashboard.admin.careers.index') }}">All Careers</a></li>
+                        </ul>
+                    </li>
+                    <li>
                         <a href="javascript:void(0);" class="iq-waves-effect"><i class="fas fa-heart"></i><span>Blood
                                 Donors</span><i class="ri-arrow-right-s-line iq-arrow-right"></i></a>
                         <ul class="iq-submenu">

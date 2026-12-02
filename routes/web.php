@@ -211,6 +211,9 @@ Route::prefix('dashboard')
 
         // Donations
         Route::resource('donations', 'Admin\DonationController', ['as' => 'admin']);
+
+        // Careers
+        Route::resource('careers', 'Admin\CareerController', ['as' => 'admin']);
     });
 Route::get('my-profile', 'UserDeashboardController@index')->name('profile.index');
 Route::patch('/my-profile/{profile}/update', 'UserDeashboardController@profileUpdate')->name('updateProfile');

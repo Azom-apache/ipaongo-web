@@ -1108,6 +1108,7 @@ class WebsiteController extends Controller
 
     public function careers()
     {
-        return view('web.careers');
+        $careers = \App\Career::active()->orderBy('sort_order')->latest()->get();
+        return view('web.careers', compact('careers'));
     }
 }

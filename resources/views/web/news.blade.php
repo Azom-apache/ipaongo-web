@@ -49,14 +49,14 @@
 			    <div class="w-1/2 lg:w-1/3 px-3 mb-6 animate-bounce-in-up transition-all duration-300" style="animation-delay: {{ $loop->index * 0.2 }}s">
                     <div class="news-card bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-2xl hover:border-orange-200 hover:-translate-y-3 transition-all duration-500 overflow-hidden group cursor-pointer">
                         <div class="image-box relative overflow-hidden">
-                            <div class="absolute top-4 left-4 z-20 transform group-hover:scale-110 transition-all duration-300">
-                                <span class="bg-gradient-to-r from-red-500 to-orange-500 text-white px-3 py-1.5 rounded-full !text-base lg:!text-sm font-bold shadow-lg flex items-center">
-                                    <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                    </svg>
-                                    {{ $item->created_at->format('M d, Y')}}
-                                </span>
-                            </div>
+                            <!--<div class="absolute top-4 left-4 z-20 transform group-hover:scale-110 transition-all duration-300">-->
+                            <!--    <span class="bg-gradient-to-r from-red-500 to-orange-500 text-white px-3 py-1.5 rounded-full !text-base lg:!text-sm font-bold shadow-lg flex items-center">-->
+                            <!--        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">-->
+                            <!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>-->
+                            <!--        </svg>-->
+                            <!--        {{ $item->created_at->format('M d, Y')}}-->
+                            <!--    </span>-->
+                            <!--</div>-->
                             {{-- <div class="absolute inset-0 bg-gradient-to-br from-red-500/25 via-orange-500/20 to-yellow-500/15 opacity-0 group-hover:opacity-100 transition-all duration-600 z-10"></div> --}}
                             <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-400 z-20 transform translate-x-3 group-hover:translate-x-0">
                                 <div class="bg-white/95 backdrop-blur-sm rounded-full p-2.5 shadow-xl border border-white/20 animate-pulse">
