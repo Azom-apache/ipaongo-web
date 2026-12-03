@@ -75,6 +75,7 @@ class CareerController extends Controller
             'title' => 'required|string|max:255',
             'organization' => 'nullable|string|max:255',
             'job_type' => 'nullable|string|max:100',
+            'vacancy' => 'nullable|string|max:100',
             'location' => 'nullable|string|max:255',
             'salary' => 'nullable|string|max:255',
             'age_requirement' => 'nullable|string|max:100',

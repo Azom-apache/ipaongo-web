@@ -1,8 +1,10 @@
 @include('layouts.web.header')
 
 @php
-    $sidebarCareer = $careers->firstWhere('image', '!=', null);
-    $sidebarImage = $sidebarCareer ? asset('uploads/careers/' . $sidebarCareer->image) : asset('img/circular.png');
+    $defaultImage = asset('img/circular.png');
+    $activeCareer = $careers->sortByDesc('created_at')->sortByDesc('id')->first();
+    $activeId = $activeCareer->id ?? null;
+    $sidebarImage = $activeCareer && $activeCareer->image ? asset('uploads/careers/' . $activeCareer->image) : $defaultImage;
     $sections = [
         'responsibilities' => ['Key Responsibilities', 'bg-blue-500'],
         'qualifications' => ['Required Qualifications', 'bg-green-500'],
@@ -19,7 +21,7 @@
                         $subject = $career->apply_subject ?: 'Application for ' . $career->title;
                     @endphp
                     <!-- Job Posting Card -->
-                    <div id="career-{{ $career->id }}" class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
+                    <div id="career-{{ $career->id }}" data-career="{{ $career->id }}" class="career-card {{ $career->id === $activeId ? '' : 'hidden' }} bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
                         <!-- Job Header -->
                         <div class="border-b border-gray-200 pb-4 mb-6">
                             <div class="flex items-start justify-between mb-4 gap-4">
@@ -66,8 +68,11 @@
                                 @endif
                             </div>
 
-                            @if ($career->age_requirement || $career->deadline)
+                            @if ($career->vacancy || $career->age_requirement || $career->deadline)
                                 <div class="mt-3 !text-lg lg:!text-sm text-gray-600 flex flex-wrap gap-x-6 gap-y-1">
+                                    @if ($career->vacancy)
+                                        <span><span class="font-medium">Vacancy:</span> {{ $career->vacancy }}</span>
+                                    @endif
                                     @if ($career->age_requirement)
                                         <span><span class="font-medium">Age Requirement:</span> {{ $career->age_requirement }}</span>
                                     @endif
@@ -147,23 +152,38 @@
 
                 <div class="sticky top-8">
                     <div class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
-                        <div class="relative">
-                            <img src="{{ $sidebarImage }}"
-                                 alt="Careers at IPAO"
-                                 class="w-full max-h-[600px] object-contain">
-                        </div>
-
                         <!-- Open positions -->
-                        @if ($careers->count() > 1)
+                        @if ($careers->count())
                             <div class="p-4 border-b border-gray-200">
-                                <h4 class="!font-semibold text-gray-900 mb-2 !text-2xl lg:!text-base">Open Positions</h4>
-                                <ul class="!text-xl lg:!text-sm space-y-1">
+                                <h4 class="!font-semibold text-gray-900 mb-3 !text-2xl lg:!text-base">Open Positions ({{ $careers->count() }})</h4>
+                                <ul class="!text-xl lg:!text-sm space-y-2">
                                     @foreach ($careers as $career)
-                                        <li><a href="#career-{{ $career->id }}" class="text-blue-700 hover:underline">• {{ $career->title }}</a></li>
+                                        <li>
+                                            <a href="#career-{{ $career->id }}"
+                                               data-career-link="{{ $career->id }}"
+                                               data-image="{{ $career->image ? asset('uploads/careers/' . $career->image) : $defaultImage }}"
+                                               class="career-link block px-3 py-2 rounded-md border transition-colors {{ $career->id === $activeId ? 'bg-blue-600 text-white border-blue-600' : 'text-blue-700 border-gray-200 hover:bg-blue-50' }}">
+                                                <span class="font-medium">{{ $career->title }}</span>
+                                                @if ($career->vacancy || $career->deadline)
+                                                    <span class="block !text-lg lg:!text-xs opacity-80">
+                                                        @if ($career->vacancy) Vacancy: {{ $career->vacancy }} @endif
+                                                        @if ($career->vacancy && $career->deadline) · @endif
+                                                        @if ($career->deadline) Deadline: {{ $career->deadline->format('d M Y') }} @endif
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
                                     @endforeach
                                 </ul>
                             </div>
                         @endif
+
+                        <div class="relative">
+                            <img id="career-sidebar-image" src="{{ $sidebarImage }}"
+                                 alt="Careers at IPAO"
+                                 class="w-full max-h-[600px] object-contain">
+                        </div>
+
 
                         <!-- Call to Action -->
                         <div class="p-4 bg-blue-50">
@@ -186,5 +206,39 @@
         </div>
     </div>
 </section>
+
+<script>
+    (function () {
+        var cards = document.querySelectorAll('.career-card');
+        var links = document.querySelectorAll('.career-link');
+        var img = document.getElementById('career-sidebar-image');
+        var activeCls = ['bg-blue-600', 'text-white', 'border-blue-600'];
+        var idleCls = ['text-blue-700', 'border-gray-200', 'hover:bg-blue-50'];
+
+        function show(id, scroll) {
+            var card = document.querySelector('.career-card[data-career="' + id + '"]');
+            if (!card) return;
+            cards.forEach(function (c) { c.classList.toggle('hidden', c !== card); });
+            links.forEach(function (l) {
+                var on = l.dataset.careerLink === String(id);
+                activeCls.forEach(function (c) { l.classList.toggle(c, on); });
+                idleCls.forEach(function (c) { l.classList.toggle(c, !on); });
+                if (on && img) img.src = l.dataset.image;
+            });
+            if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        links.forEach(function (l) {
+            l.addEventListener('click', function (e) {
+                e.preventDefault();
+                history.replaceState(null, '', '#career-' + l.dataset.careerLink);
+                show(l.dataset.careerLink, window.innerWidth < 1024);
+            });
+        });
+
+        var m = location.hash.match(/^#career-(\d+)$/);
+        if (m) show(m[1], false);
+    })();
+</script>
 
 @include('layouts.web.footer')

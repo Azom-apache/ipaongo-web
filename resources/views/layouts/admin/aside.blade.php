@@ -216,6 +216,15 @@
                         </ul>
                     </li>
                     <li>
+                        <a href="javascript:void(0);" class="iq-waves-effect"><i
+                                class="fas fa-file-contract"></i><span>Tenders</span><i
+                                class="ri-arrow-right-s-line iq-arrow-right"></i></a>
+                        <ul class="iq-submenu">
+                            <li><a href="{{ route('dashboard.admin.tenders.create') }}">Add Tender</a></li>
+                            <li><a href="{{ route('dashboard.admin.tenders.index') }}">All Tenders</a></li>
+                        </ul>
+                    </li>
+                    <li>
                         <a href="javascript:void(0);" class="iq-waves-effect"><i class="fas fa-heart"></i><span>Blood
                                 Donors</span><i class="ri-arrow-right-s-line iq-arrow-right"></i></a>
                         <ul class="iq-submenu">

@@ -1,6 +1,6 @@
 @php $career = $career ?? null; @endphp
 <div class="row">
-    <div class="col-md-8 form-group">
+    <div class="col-md-5 form-group">
         <label>Job Title <span class="text-danger">*</span></label>
         <input type="text" name="title" required class="form-control" value="{{ old('title', $career->title ?? '') }}"
             placeholder="Content Assistant – Communications">
@@ -9,6 +9,11 @@
         <label>Job Type</label>
         <input type="text" name="job_type" class="form-control" value="{{ old('job_type', $career->job_type ?? 'Full-time') }}"
             placeholder="Full-time / Part-time / Contract">
+    </div>
+    <div class="col-md-3 form-group">
+        <label>Vacancy</label>
+        <input type="text" name="vacancy" class="form-control" value="{{ old('vacancy', $career->vacancy ?? '') }}"
+            placeholder="e.g. 2 or Not specified">
     </div>
     <div class="col-md-12 form-group">
         <label>Organization</label>

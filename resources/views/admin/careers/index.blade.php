@@ -30,6 +30,7 @@
                                         <th>Image</th>
                                         <th>Title</th>
                                         <th>Type</th>
+                                        <th>Vacancy</th>
                                         <th>Location</th>
                                         <th>Deadline</th>
                                         <th>Order</th>
@@ -48,6 +49,7 @@
                                             </td>
                                             <td>{{ $career->title }}</td>
                                             <td>{{ $career->job_type }}</td>
+                                            <td>{{ $career->vacancy ?: '-' }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($career->location, 40) }}</td>
                                             <td>{{ $career->deadline ? $career->deadline->format('d M Y') : '-' }}</td>
                                             <td>{{ $career->sort_order }}</td>
@@ -78,13 +80,13 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="9" class="text-center">No career posts yet.</td>
+                                            <td colspan="10" class="text-center">No career posts yet.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <th colspan="9">{{ $careers->links() }}</th>
+                                        <th colspan="10">{{ $careers->links() }}</th>
                                     </tr>
                                 </tfoot>
                             </table>

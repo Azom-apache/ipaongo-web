@@ -214,6 +214,9 @@ Route::prefix('dashboard')
 
         // Careers
         Route::resource('careers', 'Admin\CareerController', ['as' => 'admin']);
+
+        // Tenders
+        Route::resource('tenders', 'Admin\TenderController', ['as' => 'admin']);
     });
 Route::get('my-profile', 'UserDeashboardController@index')->name('profile.index');
 Route::patch('/my-profile/{profile}/update', 'UserDeashboardController@profileUpdate')->name('updateProfile');
@@ -303,3 +306,5 @@ Route::get('background-organization', 'WebsiteController@backgroundOrganization'
 Route::get('vision-mission', 'WebsiteController@visionMission')->name('vision.mission');
 Route::get('goals-objectives', 'WebsiteController@goalsObjectives')->name('goals.objectives');
 Route::get('careers', 'WebsiteController@careers')->name('careers');
+Route::get('tenders', 'WebsiteController@tenders')->name('tenders');
+Route::get('tenders/{tender}', 'WebsiteController@tender')->name('tenders.show');

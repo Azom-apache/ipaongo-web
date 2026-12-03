@@ -10,6 +10,7 @@ class Career extends Model
         'title',
         'organization',
         'job_type',
+        'vacancy',
         'location',
         'salary',
         'age_requirement',

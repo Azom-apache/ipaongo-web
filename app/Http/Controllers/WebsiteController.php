@@ -1111,4 +1111,43 @@ class WebsiteController extends Controller
         $careers = \App\Career::active()->orderBy('sort_order')->latest()->get();
         return view('web.careers', compact('careers'));
     }
+
+    public function tenders(Request $request)
+    {
+        $filter = in_array($request->status, ['open', 'closed', 'all']) ? $request->status : 'open';
+
+        $query = \App\Tender::active();
+        if ($filter === 'open') {
+            $query->open();
+        } elseif ($filter === 'closed') {
+            $query->closed();
+        }
+
+        if ($search = trim((string) $request->q)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('tender_no', 'like', "%{$search}%")
+                    ->orWhere('category', 'like', "%{$search}%");
+            });
+        }
+
+        $tenders = $query->orderBy('sort_order')->latest('publish_date')->latest()->paginate(10)->withQueryString();
+
+        $counts = [
+            'open' => \App\Tender::active()->open()->count(),
+            'closed' => \App\Tender::active()->closed()->count(),
+            'all' => \App\Tender::active()->count(),
+        ];
+
+        return view('web.tenders', compact('tenders', 'filter', 'counts'));
+    }
+
+    public function tender(\App\Tender $tender)
+    {
+        abort_unless($tender->status, 404);
+
+        $otherTenders = \App\Tender::active()->open()->where('id', '!=', $tender->id)->latest()->take(5)->get();
+
+        return view('web.tender-single', compact('tender', 'otherTenders'));
+    }
 }

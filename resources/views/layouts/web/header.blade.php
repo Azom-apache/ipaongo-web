@@ -350,6 +350,8 @@
                             <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('goals.objectives') }}">Goals & Objectives</a></li>
                             <div class="border-b border-teal-100 my-1 mx-2"></div>
                             <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('careers') }}">Careers</a></li>
+                            <div class="border-b border-teal-100 my-1 mx-2"></div>
+                            <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('tenders') }}">Tender</a></li>
                             {{-- @php $subabout = \App\Page::whereIn('id', [4,5,6,7,9])->get(); @endphp
                             @foreach($subabout as $item)
                                 <li>
@@ -358,7 +360,8 @@
                                     </a>
                                 </li>
                             @endforeach --}}
-                            <li><a class="block text-black px-4 py-2 hover:bg-gray-100" href="{{ route('all.member') }}">Who We Are</a></li>
+                            <div class="border-b border-teal-100 my-1 mx-2"></div>
+                            <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('all.member') }}">Who We Are</a></li>
                         </ul>
                     </li>
 
@@ -580,6 +583,8 @@
                             <a href="{{ route('vision.mission') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Mission & Vision</a>
                             <a href="{{ route('goals.objectives') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Goals & Objectives</a>
                             <a href="{{ route('careers') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Careers</a>
+                            <a href="{{ route('tenders') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Tender</a>
+                            <a href="{{ route('all.member') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Who We Are</a>
                         </div>
                     </div>
 
