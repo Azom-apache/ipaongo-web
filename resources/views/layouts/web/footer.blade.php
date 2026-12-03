@@ -26,7 +26,8 @@
                             </a>
                         </li>
                     @endforeach
-                    <li><a href="{{ route('jobs') }}" class="hover:underline">Career</a></li>
+                    <li><a href="{{ route('careers') }}" class="hover:underline">Career</a></li>
+                    <li><a href="{{ route('tenders') }}" class="hover:underline">Tender</a></li>
                 </ul>
             </div>
 
