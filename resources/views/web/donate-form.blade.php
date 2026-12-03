@@ -25,7 +25,7 @@
                     @csrf
                     <!-- Issue Date -->
                     <div>
-                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Issue Date</label>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Issue Date <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-calendar text-gray-400"></i>
@@ -36,12 +36,12 @@
 
                     <!-- Project Selection -->
                     <div>
-                        <label for="project" class="block text-sm font-medium text-gray-700 mb-2">Project</label>
+                        <label for="project" class="block text-sm font-medium text-gray-700 mb-2">Project <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-folder text-gray-400"></i>
                             </div>
-                            <select name="project" id="ParentCat" class="block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white">
+                            <select name="project" id="ParentCat" required class="block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white">
                                 <option value="">Select Project Type</option>
                                 @php
                                 $project = \App\Project::where('parent', 0)->orderby('title', 'ASC')->get();
@@ -89,7 +89,7 @@
 
                     <!-- Budget -->
                     <div>
-                        <label for="budget" class="block text-sm font-medium text-gray-700 mb-2">Amount (BDT)</label>
+                        <label for="budget" class="block text-sm font-medium text-gray-700 mb-2">Amount (BDT) <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-dollar-sign text-gray-400"></i>
@@ -106,7 +106,7 @@
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-hashtag text-gray-400"></i>
                             </div>
-                            <input value="{{old('quantity')}}" type="text" name="quantity" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" id="quantity" placeholder="Enter quantity" required>
+                            <input value="{{old('quantity')}}" type="text" name="quantity" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" id="quantity" placeholder="Enter quantity (optional)">
                         </div>
                     </div>
 
@@ -117,7 +117,7 @@
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-dollar-sign text-gray-400"></i>
                             </div>
-                            <input value="{{old('usd')}}" type="text" name="usd" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" id="usd" placeholder="Amount in USD" required>
+                            <input value="{{old('usd')}}" type="text" name="usd" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" id="usd" placeholder="Amount in USD (optional)">
                         </div>
                     </div>
   
@@ -128,7 +128,7 @@
 
                     <!-- Donor Name -->
                     <div>
-                        <label for="donor" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <label for="donor" class="block text-sm font-medium text-gray-700 mb-2">Full Name <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-user text-gray-400"></i>
@@ -139,7 +139,7 @@
 
                     <!-- Address -->
                     <div>
-                        <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                        <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Address <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-map-marker-alt text-gray-400"></i>
@@ -150,7 +150,7 @@
 
                     <!-- Country -->
                     <div>
-                        <label for="country" class="block text-sm font-medium text-gray-700 mb-2">Country</label>
+                        <label for="country" class="block text-sm font-medium text-gray-700 mb-2">Country <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-globe text-gray-400"></i>
@@ -161,7 +161,7 @@
 
                     <!-- Email -->
                     <div>
-                        <label for="mail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <label for="mail" class="block text-sm font-medium text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-envelope text-gray-400"></i>
@@ -172,7 +172,7 @@
 
                     <!-- Contact Number -->
                     <div>
-                        <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">Contact Number</label>
+                        <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">Contact Number <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-phone text-gray-400"></i>
@@ -183,9 +183,9 @@
   
                     <!-- File Upload -->
                     <div>
-                        <label for="file" class="block text-sm font-medium text-gray-700 mb-2">Commitment Letter</label>
+                        <label for="file" class="block text-sm font-medium text-gray-700 mb-2">Commitment Letter <span class="text-gray-400 font-normal">(optional)</span></label>
                         <div class="mt-1">
-                            <input type="file" name="image" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" id="Pwd" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+                            <input type="file" name="image" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" id="Pwd" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
                             <p class="mt-1 text-xs text-gray-500">Upload PDF, DOC, DOCX, JPG, PNG files (Max 5MB)</p>
                         </div>
                     </div>

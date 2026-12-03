@@ -68,14 +68,14 @@ class WebsiteController extends Controller
             'subcat' => 'nullable|exists:projects,id',
             'subsubcat' => 'nullable|exists:projects,id',
             'budget' => 'required|numeric|min:10',
-            'quantity' => 'required|integer|min:1',
-            'usd' => 'required|numeric|min:0',
+            'quantity' => 'nullable|integer|min:1',
+            'usd' => 'nullable|numeric|min:0',
             'donor' => 'required|string|max:255',
             'address' => 'required|string|max:1000',
             'country' => 'required|string|max:255',
             'mail' => 'required|email|max:255',
             'contact' => 'required|string|max:30',
-            'image' => 'required|file|mimes:jpeg,png,jpg,gif,pdf,doc,docx|max:5120',
+            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,pdf,doc,docx|max:5120',
         ]);
 
         if (! config('sslcommerz.store.id') || ! config('sslcommerz.store.password')) {
@@ -86,9 +86,12 @@ class WebsiteController extends Controller
         $subcat = $request->filled('subcat') ? Project::find($request->subcat) : null;
         $subsubcat = $request->filled('subsubcat') ? Project::find($request->subsubcat) : null;
 
-        $file = $request->file('image');
-        $fileName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME), '_').'_'.time().'.'.$file->getClientOriginalExtension();
-        $file->move(public_path('images'), $fileName);
+        $fileName = null;
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $fileName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME), '_').'_'.time().'.'.$file->getClientOriginalExtension();
+            $file->move(public_path('images'), $fileName);
+        }
 
         $amount = number_format((float) $request->budget, 2, '.', '');
         $tranId = 'IPA'.now()->format('ymdHis').strtoupper(Str::random(4));
