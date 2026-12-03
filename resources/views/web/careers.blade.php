@@ -2,7 +2,7 @@
 
 @php
     $defaultImage = asset('img/circular.png');
-    $activeCareer = $careers->sortByDesc('created_at')->sortByDesc('id')->first();
+    $activeCareer = $careers->first(); // first by sort order (lowest number first)
     $activeId = $activeCareer->id ?? null;
     $sidebarImage = $activeCareer && $activeCareer->image ? asset('uploads/careers/' . $activeCareer->image) : $defaultImage;
     $sections = [
