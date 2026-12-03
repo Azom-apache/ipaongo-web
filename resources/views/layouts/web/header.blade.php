@@ -93,6 +93,14 @@
         }
 
         /* More specific CSS approach */
+        /* Google's translate banner sits over the sticky nav bar — hide it and undo the body offset it adds */
+        iframe.skiptranslate,
+        .VIpgJd-ZVi9od-ORHb-OEVmcd {
+            display: none !important;
+        }
+        body {
+            top: 0 !important;
+        }
         .goog-te-banner-frame,
         .goog-te-ftab-frame,
         .goog-te-balloon-frame {
@@ -156,6 +164,72 @@
         }
         #google_translate_element div div select {
             width: 120px !important;
+        }
+
+        /* ===== Sticky header: top bar scrolls away, nav bar sticks with logo ===== */
+        #main-header {
+            transition: box-shadow .3s ease;
+        }
+        #main-header.is-stuck {
+            box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .35);
+        }
+        .sticky-logo {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateX(-12px);
+            pointer-events: none;
+            transition: max-width .35s ease, opacity .3s ease, transform .35s ease, margin .35s ease;
+        }
+        #main-header.is-stuck .sticky-logo {
+            max-width: 220px;
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+        #main-header.is-stuck #sticky-logo {
+            margin-right: 12px;
+        }
+        /* Small laptops (1024–1279px): keep the nav bar on one line */
+        @media (min-width: 1024px) and (max-width: 1279px) {
+            #main-nav #mobile-menu {
+                gap: 10px;
+                font-size: 12px;
+            }
+            #main-nav #mobile-menu > li > a,
+            #main-nav .group > a {
+                white-space: nowrap;
+            }
+            #main-nav .group > a.rounded-full,
+            #main-nav a.rounded-full {
+                padding: 6px 10px;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+            #main-nav .gap-3 {
+                gap: 6px;
+            }
+            #main-nav #google_translate_element div div select,
+            #main-nav .goog-te-combo {
+                width: 96px !important;
+                font-size: 12px !important;
+            }
+            #main-header.is-stuck #mobile-menu {
+                gap: 8px;
+            }
+            #main-header.is-stuck #sticky-logo img {
+                height: 2.25rem;
+            }
+        }
+        /* Mobile: keep an opened menu scrollable inside the stuck bar */
+        @media (max-width: 1023px) {
+            #mobile-nav-content {
+                max-height: calc(100vh - var(--mobile-bar-h, 90px));
+                max-height: calc(100dvh - var(--mobile-bar-h, 90px));
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+            }
         }
     </style>
     <!-- ================= TOP BAR (LIKE IMAGE 1) ================= -->
@@ -234,11 +308,11 @@
         <div class="max-w-7xl mx-auto px-2">
             <div class="flex justify-between gap-4 relative">
 
-                <!-- Left: (Sticky) small logo -->
-                <a href="{{ route('index') }}" id="sticky-logo" class="flex items-center gap-2 py-3 block lg:hidden">
+                <!-- Left: (Sticky) small logo — shown once the top bar scrolls away -->
+                <a href="{{ route('index') }}" id="sticky-logo" class="sticky-logo flex items-center shrink-0 self-center" aria-label="IPAO Home">
                     <img
                         src="{{ $setting?->logo ? asset('uploads/setting/'.$setting->logo) : asset('images/logo1.png') }}"
-                        class="h-[4.5rem] w-auto sm:h-24"
+                        class="h-11 w-auto max-w-none bg-white rounded-full p-0.5 shadow"
                         alt="IPAO"
                     >
                 </a>
@@ -251,7 +325,7 @@
                 <!-- Center: Menu -->
                 <ul
                     id="mobile-menu"
-                    class="absolute lg:static bg-white shadow-lg lg:shadow-none top-full left-0 lg:bg-transparent lg:px-0 w-full lg:w-auto z-50 lg:flex lg:items-center lg:justify-center lg:flex-1 gap-[18px] text-white font-semibold text-sm transition-all duration-300 space-y-4 lg:space-y-0 -left-[1200px] lg:left-auto"
+                    class="absolute lg:static bg-white shadow-lg lg:shadow-none top-full left-0 lg:bg-transparent lg:px-0 w-full lg:w-auto z-50 lg:flex lg:items-center lg:justify-center lg:flex-1 gap-[14px] text-white font-semibold text-[13px] transition-all duration-300 space-y-4 lg:space-y-0 -left-[1200px] lg:left-auto"
                     >
                     <li><a class="hover:underline text-black lg:text-white" href="{{ route('index') }}">HOME</a></li>
 
@@ -491,11 +565,19 @@
     <!-- ================= MOBILE MENU (Mobile Only) ================= -->
     <nav id="mobile-only-nav" class="lg:hidden w-full bg-white shadow-lg border-t border-gray-200" x-data="mobileOnlyNavData()">
         <!-- Mobile Menu Toggle Button -->
-        <div class="flex justify-between items-center px-6 py-6 text-4xl border-b border-gray-200">
-            <button id="mobile-nav-toggle" class="text-gray-800 touch-manipulation">
+        <div id="mobile-nav-bar" class="flex items-center gap-4 px-6 py-6 text-4xl border-b border-gray-200">
+            <button id="mobile-nav-toggle" class="text-gray-800 touch-manipulation shrink-0" aria-label="Toggle menu">
                 ☰
             </button>
-            <span class="text-gray-800 font-semibold text-2xl">Menu</span>
+            <!-- Sticky logo (mobile) — shown once the top bar scrolls away -->
+            <a href="{{ route('index') }}" class="sticky-logo flex items-center shrink-0" aria-label="IPAO Home">
+                <img
+                    src="{{ $setting?->logo ? asset('uploads/setting/'.$setting->logo) : asset('images/logo1.png') }}"
+                    class="h-16 sm:h-20 w-auto max-w-none"
+                    alt="IPAO"
+                >
+            </a>
+            <span class="ml-auto text-gray-800 font-semibold text-2xl">Menu</span>
         </div>
         <div id="mobile-nav-content" class="w-full mx-auto px-6 py-8">
             <!-- Mobile Menu Content -->
@@ -948,6 +1030,34 @@
 
                 /* Mobile-only submenus: Alpine.js on #mobile-only-nav (mobileOnlyNavData) */
         });
+
+        // Sticky header: let the top bar scroll away, stick the nav bar, show its logo
+        (function () {
+            var header = document.getElementById('main-header');
+            var topBar = document.getElementById('top-bar');
+            if (!header || !topBar) return;
+            var offset = 0;
+            var ticking = false;
+
+            function measure() {
+                offset = topBar.offsetHeight;
+                header.style.top = (-offset) + 'px';
+                var bar = document.getElementById('mobile-nav-bar');
+                if (bar) header.style.setProperty('--mobile-bar-h', bar.offsetHeight + 'px');
+                update();
+            }
+            function update() {
+                header.classList.toggle('is-stuck', window.scrollY >= offset - 1 && offset > 0);
+                ticking = false;
+            }
+            window.addEventListener('scroll', function () {
+                if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+            }, { passive: true });
+            window.addEventListener('resize', measure);
+            window.addEventListener('load', measure);
+            document.addEventListener('DOMContentLoaded', measure);
+            measure();
+        })();
 
         // Mobile Navigation Toggle (for mobile-only-nav)
         document.addEventListener('DOMContentLoaded', function() {
