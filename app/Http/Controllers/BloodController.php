@@ -19,9 +19,14 @@ class BloodController extends Controller
     {
         $query = BloodDoner::query();
 
-        // Search by name
+        // Search by name, mobile or email
         if ($request->filled('name')) {
-            $query->where('name', 'like', '%' . $request->name . '%');
+            $term = '%' . trim($request->name) . '%';
+            $query->where(function ($q) use ($term) {
+                $q->where('name', 'like', $term)
+                    ->orWhere('mobile', 'like', $term)
+                    ->orWhere('email', 'like', $term);
+            });
         }
 
         // Filter by blood group
@@ -36,7 +41,7 @@ class BloodController extends Controller
 
         // Search by district
         if ($request->filled('district')) {
-            $query->where('district', 'like', '%' . $request->district . '%');
+            $query->where('district', 'like', '%' . trim($request->district) . '%');
         }
 
         $donors = $query->orderBy('created_at', 'DESC')->paginate(20)->withQueryString();

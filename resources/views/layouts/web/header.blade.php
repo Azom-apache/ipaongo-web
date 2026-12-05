@@ -422,10 +422,6 @@
                             <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('vision.mission') }}">Mission & Vision</a></li>
                             <div class="border-b border-teal-100 my-1 mx-2"></div>
                             <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('goals.objectives') }}">Goals & Objectives</a></li>
-                            <div class="border-b border-teal-100 my-1 mx-2"></div>
-                            <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('careers') }}">Careers</a></li>
-                            <div class="border-b border-teal-100 my-1 mx-2"></div>
-                            <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('tenders') }}">Tender</a></li>
                             {{-- @php $subabout = \App\Page::whereIn('id', [4,5,6,7,9])->get(); @endphp
                             @foreach($subabout as $item)
                                 <li>
@@ -478,6 +474,10 @@
                             <ul class="hidden group-hover:block absolute left-0 top-full bg-gradient-to-b from-white via-white to-orange-50/80 backdrop-blur-md text-gray-900 rounded-2xl shadow-2xl shadow-black/25 border border-orange-200/60 min-w-64 z-50 p-3 max-h-[400px] overflow-y-auto scroll-smooth transform transition-all duration-300 ease-out opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 before:absolute before:inset-0 before:bg-gradient-to-br before:from-transparent before:via-transparent before:to-orange-100/30 before:rounded-2xl before:pointer-events-none">
                                 <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap rounded-md transition-all duration-200" href="#">Be a volunteer</a></li>
                                 <div class="border-b border-orange-100 my-1 mx-2"></div>
+                                <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('careers') }}">Careers</a></li>
+                                <div class="border-b border-orange-100 my-1 mx-2"></div>
+                                <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('tenders') }}">Tender</a></li>
+                                <div class="border-b border-orange-100 my-1 mx-2"></div>
                                 <li><a class="block text-gray-800 px-5 py-2 text-xs md:text-sm hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap rounded-md transition-all duration-200" href="{{ route('volunteer.login') }}">Volunteer and login</a></li>
                             </ul>
                         </div>
@@ -511,7 +511,9 @@
                         <ul class="hidden group-hover:block absolute left-0 top-[66px] bg-gradient-to-b from-white via-white to-orange-50/80 backdrop-blur-md text-gray-900 rounded-2xl shadow-2xl shadow-black/25 border border-orange-200/60 min-w-64 z-50 p-3 max-h-[400px] overflow-y-auto scroll-smooth transform transition-all duration-300 ease-out opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 before:absolute before:inset-0 before:bg-gradient-to-br before:from-transparent before:via-transparent before:to-orange-100/30 before:rounded-2xl before:pointer-events-none">
                             <li><a class="block text-gray-800 px-5 text-xs md:text-sm py-2 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap text-sm rounded-md transition-all duration-200" href="{{ route('volunteer_register') }}">Be a volunteer</a></li>
                             <div class="border-b border-orange-100 my-1 mx-2"></div>
-                            <li><a class="block text-gray-800 px-5 text-xs md:text-sm py-2 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap text-sm rounded-md transition-all duration-200" href="{{ route('blood.volunteer.list') }}">Volunteer</a></li>
+                            <li><a class="block text-gray-800 px-5 text-xs md:text-sm py-2 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap text-sm rounded-md transition-all duration-200" href="{{ route('careers') }}">Careers</a></li>
+                            <div class="border-b border-orange-100 my-1 mx-2"></div>
+                            <li><a class="block text-gray-800 px-5 text-xs md:text-sm py-2 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap text-sm rounded-md transition-all duration-200" href="{{ route('tenders') }}">Tender</a></li>
                             <div class="border-b border-orange-100 my-1 mx-2"></div>
                             <li><a class="block text-gray-800 px-5 text-xs md:text-sm py-2 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 whitespace-nowrap text-sm rounded-md transition-all duration-200" href="{{ route('volunteer.login') }}">login</a></li>
                         </ul>
@@ -664,8 +666,6 @@
                             <a href="{{ route('background.organization') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Background of the Organization</a>
                             <a href="{{ route('vision.mission') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Mission & Vision</a>
                             <a href="{{ route('goals.objectives') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Goals & Objectives</a>
-                            <a href="{{ route('careers') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Careers</a>
-                            <a href="{{ route('tenders') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Tender</a>
                             <a href="{{ route('all.member') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Who We Are</a>
                         </div>
                     </div>
@@ -722,7 +722,8 @@
                             </button>
                             <div id="mobile-get-involved-menu" class="ml-4 space-y-2 text-2xl" x-show="openInvolved" x-transition x-cloak style="display: none;">
                                 <a href="{{ route('volunteer_register') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Be a volunteer</a>
-                                <a href="{{ route('blood.volunteer.list') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Volunteer</a>
+                                <a href="{{ route('careers') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Careers</a>
+                                <a href="{{ route('tenders') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Tender</a>
                                 <a href="{{ route('volunteer.login') }}" class="block px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-md transition-colors duration-200">Login</a>
                             </div>
                         </div>

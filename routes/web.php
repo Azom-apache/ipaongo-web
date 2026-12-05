@@ -39,7 +39,8 @@ Route::get('/volunteer/dashboard', 'WebsiteController@volunteer_dashboard')->nam
 Route::post('/volunteer/logout', 'WebsiteController@volunteer_logout')->name('volunteer.logout');
 Route::post('/blood/doner/store', 'WebsiteController@blood_store')->name('blood.donate.store');
 Route::get('blood', 'WebsiteController@blood_doner_list')->name('blood.doner.list');
-Route::get('volunteer', 'WebsiteController@blood_volunteer_list')->name('blood.volunteer.list');
+// Volunteer list is admin-only now (Dashboard → Volunteers); old public links go to the sign-up page
+Route::redirect('volunteer', '/volunteer/register', 301)->name('blood.volunteer.list');
 Route::get('donate', 'WebsiteController@donate')->name('donate.show');
 
 Route::get('/blogs', 'WebsiteController@blogs')->name('blogs');

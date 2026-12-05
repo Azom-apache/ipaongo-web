@@ -68,7 +68,6 @@
                     <li><a href="{{ route('blood.doner') }}" class="hover:underline">Donate Blood</a></li>
                     <li><a href="{{ route('blood.doner.list') }}" class="hover:underline">Take Blood</a></li>
                     <li><a href="{{ route('volunteer_register') }}" class="hover:underline">Be a Volunteer</a></li>
-                    <li><a href="{{ route('blood.volunteer.list') }}" class="hover:underline">Volunteer</a></li>
                 </ul>
             </div>
 

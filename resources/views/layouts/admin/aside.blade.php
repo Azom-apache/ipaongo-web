@@ -232,6 +232,10 @@
                         </ul>
                     </li>
                     <li>
+                        <a href="{{ route('dashboard.blood.index', ['member_type' => 'volunteer']) }}" class="iq-waves-effect"><i
+                                class="fas fa-hands-helping"></i><span>Volunteers</span></a>
+                    </li>
+                    <li>
                         <a href="{{ route('dashboard.settings.index') }}" class="iq-waves-effect"><i
                                 class="fa fa-cogs"></i><span>Setting</span></a>
                     </li>

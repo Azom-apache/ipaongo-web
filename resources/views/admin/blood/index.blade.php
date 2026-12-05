@@ -1,11 +1,12 @@
 @extends('layouts.admin.master')
 @section('content')
+    @php $pageTitle = request('member_type') === 'volunteer' ? 'Volunteers' : 'Blood Donors'; @endphp
     @push('page_info')
-        <h5 class="mb-0">Blood Donors</h5>
+        <h5 class="mb-0">{{ $pageTitle }}</h5>
         <nav aria-label="breadcrumb">
             <ul class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard.index') }}">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Blood Donors</li>
+                <li class="breadcrumb-item active" aria-current="page">{{ $pageTitle }}</li>
             </ul>
         </nav>
     @endpush
@@ -18,22 +19,20 @@
                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                     <div class="card">
                         <div class="card-header">
-                            <h4 style="display:inline;" class="card-title">Blood Donors</h4>
+                            <h4 style="display:inline;" class="card-title">{{ $pageTitle }}
+                                <small class="text-muted">({{ $donors->total() }})</small></h4>
                             <div style="float:right;">
                                 <a href="{{ route('dashboard.blood.task') }}" class="btn btn-success mr-2">Export CSV</a>
-                                <button class="btn btn-primary" type="button" data-toggle="collapse"
-                                    data-target="#searchForm" aria-expanded="false">
-                                    <i class="fa fa-search"></i> Search & Filter
-                                </button>
                             </div>
                         </div>
 
-                        <div class="collapse" id="searchForm">
+                        {{-- Always visible: the collapse toggle never opened because the Bootstrap 3 CSS in the admin layout hides .collapse.show --}}
+                        <div id="searchForm">
                             <div class="card-body border-top">
                                 <form method="GET" action="{{ route('dashboard.blood.index') }}" class="row">
                                     <div class="col-md-3">
                                         <input type="text" name="name" class="form-control"
-                                            placeholder="Search by name" value="{{ request('name') }}">
+                                            placeholder="Name, mobile or email" value="{{ request('name') }}">
                                     </div>
                                     <div class="col-md-2">
                                         <select name="blood_group" class="form-control">
@@ -70,8 +69,9 @@
                                         <input type="text" name="district" class="form-control"
                                             placeholder="Search by district" value="{{ request('district') }}">
                                     </div>
-                                    <div class="col-md-2">
-                                        <button type="submit" class="btn btn-primary btn-block">Search</button>
+                                    <div class="col-md-2" style="display:flex; gap:6px;">
+                                        <button type="submit" class="btn btn-primary" style="flex:1;"><i class="fa fa-search"></i> Search</button>
+                                        <a href="{{ route('dashboard.blood.index', request()->only('member_type')) }}" class="btn btn-secondary" title="Clear filters"><i class="fa fa-times"></i></a>
                                     </div>
                                 </form>
                             </div>
