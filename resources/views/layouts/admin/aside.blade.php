@@ -236,6 +236,10 @@
                                 class="fas fa-hands-helping"></i><span>Volunteers</span></a>
                     </li>
                     <li>
+                        <a href="{{ route('dashboard.sms.logs') }}" class="iq-waves-effect"><i
+                                class="fas fa-sms"></i><span>SMS History</span></a>
+                    </li>
+                    <li>
                         <a href="{{ route('dashboard.settings.index') }}" class="iq-waves-effect"><i
                                 class="fa fa-cogs"></i><span>Setting</span></a>
                     </li>

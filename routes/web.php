@@ -145,6 +145,8 @@ Route::prefix('dashboard')
         //Members
         Route::resource('members', 'MemberController');
 
+        Route::post('blood/sms', 'Admin\\SmsController@send')->name('blood.sms');
+        Route::get('sms-logs', 'Admin\\SmsController@index')->name('sms.logs');
         Route::resource('blood', 'BloodController');
 
         Route::get('comittees/advisors', 'ComitteeController@getAdvisors')->name('comittees.getAdvisors');

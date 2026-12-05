@@ -17,32 +17,8 @@ class BloodController extends Controller
      */
     public function index(Request $request)
     {
-        $query = BloodDoner::query();
-
-        // Search by name, mobile or email
-        if ($request->filled('name')) {
-            $term = '%' . trim($request->name) . '%';
-            $query->where(function ($q) use ($term) {
-                $q->where('name', 'like', $term)
-                    ->orWhere('mobile', 'like', $term)
-                    ->orWhere('email', 'like', $term);
-            });
-        }
-
-        // Filter by blood group
-        if ($request->filled('blood_group')) {
-            $query->where('blood_group', $request->blood_group);
-        }
-
-        // Filter by member type
-        if ($request->filled('member_type')) {
-            $query->where('member_type', $request->member_type);
-        }
-
-        // Search by district
-        if ($request->filled('district')) {
-            $query->where('district', 'like', '%' . trim($request->district) . '%');
-        }
+        // Filters are shared with the bulk SMS sender so "send to all matching" hits exactly this list
+        $query = \App\Http\Controllers\Admin\SmsController::applyFilters(BloodDoner::query(), $request);
 
         $donors = $query->orderBy('created_at', 'DESC')->paginate(20)->withQueryString();
 

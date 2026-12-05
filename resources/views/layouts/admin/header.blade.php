@@ -18,6 +18,14 @@
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/responsive.css') }}">
     <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.3/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <style>
+        /* Bootstrap 3 CSS (above) is loaded on top of Bootstrap 4 JS, which marks open elements with .show
+           instead of BS3's .in — without this, collapses and modals open invisibly. */
+        .collapse.show { display: block; }
+        .fade.show { opacity: 1; }
+        .modal-backdrop.show { opacity: .5; }
+        .modal.show .modal-dialog { transform: none; }
+    </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="{{ asset('js/tailwindCss3.4.17') }}"></script>
     <script defer src="{{ asset('js/cdn.alpine.js') }}"></script>
